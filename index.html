@@ -111,6 +111,27 @@ button:active,.cta:active,.add:active{transform:scale(.975)}
 .faq details[open]{border-color:color-mix(in srgb,var(--a) 45%,var(--bd));box-shadow:0 12px 26px -22px var(--a)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Desktop-first premium website layout — original indigo/blue/cyan palette retained */
+body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,color-mix(in srgb,var(--a) 7%,transparent),transparent 34%),radial-gradient(ellipse at 92% 34%,color-mix(in srgb,var(--b) 6%,transparent),transparent 32%)}
+.hero{max-width:1240px;margin:24px auto 0;padding:26px 44px 54px;border-radius:28px;min-height:330px;background:radial-gradient(500px 300px at 88% 0,rgba(15,181,214,.52),transparent 70%),radial-gradient(460px 300px at 0 100%,rgba(124,92,255,.52),transparent 70%),linear-gradient(120deg,#0a1030,#1b1f6b 66%,#243a9e);box-shadow:0 26px 70px -44px rgba(15,25,80,.72)}
+.hero>*{max-width:1120px}
+.brand{padding:2px 0 0}.logo{width:48px;height:48px;border-radius:15px}.bn{font-size:1.42rem}.nav{gap:28px;font-size:.9rem}.nav a{position:relative;padding:10px 0}.nav a:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;background:#62dff1;transition:right .22s}.nav a:hover:after{right:0}
+h1{font-size:clamp(2.4rem,4vw,3.65rem);max-width:760px;margin:38px 0 12px;letter-spacing:-1.2px}.sub{font-size:1.08rem;max-width:620px}.cta{margin-top:24px;padding:14px 28px;border-radius:12px;transition:transform .2s,box-shadow .2s}.cta:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(0,0,0,.55)}.chips{margin-top:26px}.chips span{padding:7px 14px;font-size:.8rem}
+main{max-width:1240px;margin:0 auto;padding:34px 24px 64px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);gap:24px;align-items:start}
+.calc-column,.side-column{min-width:0}.calc-column>.card:first-child{margin-top:0}.card{margin-top:18px;padding:26px;border-radius:20px;box-shadow:0 2px 5px rgba(15,25,80,.035),0 18px 42px -32px rgba(15,25,80,.3);transition:transform .24s,border-color .24s,box-shadow .24s}.card:hover{transform:translateY(-2px);box-shadow:0 18px 44px -30px rgba(15,25,80,.34)}
+.st{margin-bottom:20px;gap:14px}.st i{width:36px;height:36px;border-radius:12px}.st b{font-size:1.12rem}.st small{font-size:.82rem}
+label{font-size:.82rem}input,select{padding:14px 16px;border-radius:11px}.two{gap:16px}.row{grid-template-columns:minmax(0,1fr) 130px 150px 42px;align-items:center;gap:12px;padding:12px;border-radius:12px;margin-bottom:10px}.row>input:first-child{grid-column:auto}.row input,.row select{min-width:0;padding:12px 13px}.x{height:42px}
+#list{border-radius:12px}#list div{padding:13px 16px}.info{border-radius:14px;padding:18px}
+.add{padding:13px;border-radius:11px}.note{font-size:.8rem}
+.bar{position:sticky;top:22px;left:auto;right:auto;bottom:auto;padding:0;background:transparent;border:0;backdrop-filter:none;z-index:2}.bar>div{max-width:none;display:flex;flex-direction:column;gap:14px}.bar p{padding:20px 22px;border:1px solid var(--bd);border-radius:18px;background:var(--card);box-shadow:var(--sh);font-size:.84rem;gap:4px}.bar b{font-size:2.55rem;letter-spacing:-.06em}.bar .c{padding:24px;background:linear-gradient(135deg,#3a35c9,#0f9fc4);border:0;gap:16px;box-shadow:0 22px 42px -25px rgba(25,65,180,.8)}.ring{width:64px;height:64px}.ring::after{width:52px;height:52px;background:#262fa8;font-size:.62rem}.cls{font-size:.83rem}.side-intro{margin:18px 0 0;padding:22px;border:1px solid var(--bd);border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--a) 7%,var(--card)),var(--card));}.side-intro h3{font:800 1.06rem var(--disp);margin:0 0 8px}.side-intro p{font-size:.88rem;color:var(--mut);margin:0}.side-points{display:grid;gap:12px;margin-top:16px}.side-point{display:flex;gap:12px;align-items:flex-start;font-size:.84rem;color:var(--mut)}.side-point b{display:block;color:var(--tx);font-size:.9rem}.side-point .ic{font-size:1.25rem;line-height:1.3}
+.sec{margin-top:68px}.sec h2{font-size:1.7rem;letter-spacing:-.04em}.sec>p{margin-bottom:22px;font-size:.95rem}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.grid .card{padding:22px;border-radius:16px}.grid h3{font-size:1.02rem}.grid p{line-height:1.7}.ic{font-size:1.7rem}.faq{max-width:900px}.faq details{border-radius:12px;padding:17px 20px}.faq summary{font-size:1rem}.faq p{line-height:1.75}footer{border-top:1px solid var(--bd);margin-top:68px;padding:24px 0 0;font-size:.8rem}
+@media(min-width:1500px){.hero,main{max-width:1320px}}
+@media(max-width:900px){.hero{margin:14px 14px 0;padding:24px 28px 42px}.workspace{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.bar{position:static}.bar>div{display:grid;grid-template-columns:1fr 1.25fr}.side-intro{margin:0}.side-points{margin:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.hero{margin:0;border-radius:0 0 24px 24px;padding:20px 20px 38px;min-height:0}.nav{display:none}h1{font-size:2rem;margin:30px 0 10px}.sub{font-size:.95rem}.chips{gap:7px}.chips span{font-size:.72rem;padding:5px 9px}main{padding:22px 14px 44px}.workspace{gap:14px}.card{padding:18px;margin-top:14px;border-radius:17px}.st{margin-bottom:15px}.two{gap:10px}.row{grid-template-columns:1fr 1fr 38px;gap:8px;padding:10px}.row>input:first-child{grid-column:1/-1}.row input,.row select{padding:11px 10px;font-size:.9rem}.side-column{display:flex;flex-direction:column}.bar{width:100%}.bar>div{display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.bar p{padding:13px 12px;border-radius:14px;font-size:.68rem}.bar b{font-size:1.55rem}.bar .c{padding:13px 12px;gap:8px}.ring{width:42px;height:42px}.ring::after{width:34px;height:34px;font-size:.48rem}.cls{font-size:.68rem}.side-intro{padding:18px}.sec{margin-top:48px}.sec h2{font-size:1.4rem}.grid{grid-template-columns:1fr;gap:10px}.grid .card{padding:18px}.faq{max-width:none}footer{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
+
 </style></head><body>
 <div class="hero">
 <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.2 2.7 3 6 3s6-1.8 6-3v-5"/><path d="M22 9v6"/></svg></div><div class="bn">UniCGPA<small>Bangladesh</small></div><nav class="nav"><a href="#calc">ক্যালকুলেটর</a><a href="#how">কীভাবে</a><a href="#faq">প্রশ্নোত্তর</a></nav></div>
@@ -120,6 +141,9 @@ button:active,.cta:active,.add:active{transform:scale(.975)}
 <div class="chips"><span>🏛 ১৮০টি বিশ্ববিদ্যালয়</span><span>✓ অফিসিয়াল গ্রেডিং স্কেল</span><span>⚡ তাৎক্ষণিক ফলাফল</span></div>
 </div>
 <main>
+<div class="workspace">
+<div class="calc-column">
+
 <div class="card" id="calc"><div class="st"><i>1</i><div><b>বিশ্ববিদ্যালয় নির্বাচন</b><small>নাম লিখে খুঁজুন বা তালিকা থেকে বাছুন</small></div></div>
 <div class="cb"><input id="q" placeholder="যেমন: North South, BUET, Dhaka…" autocomplete="off"><div id="list"></div></div>
 <div class="info" id="info"></div></div>
@@ -131,10 +155,17 @@ button:active,.cta:active,.add:active{transform:scale(.975)}
 <div class="card"><div class="st"><i>3</i><div><b>এই সেমিস্টারের কোর্স</b><small>ক্রেডিট ও প্রাপ্ত গ্রেড দিন</small></div></div>
 <div id="rows"></div><button class="add" id="add">+ কোর্স যোগ করুন</button>
 <p class="note">স্কেল বিশ্ববিদ্যালয়ের প্রকাশিত নীতি অনুযায়ী। চূড়ান্ত সিদ্ধান্তের আগে অফিসিয়াল পলিসি মিলিয়ে নিন।</p></div>
+</div>
+<aside class="side-column" aria-label="CGPA result and guidance">
+<div class="bar"><div><p>সেমিস্টার GPA<b id="gpa">0.00</b><span id="scr">ক্রেডিট 0</span></p><p class="c"><span class="ring" id="ring"></span><span>মোট CGPA<b id="cgpa">0.00</b><span id="cls" class="cls">—</span></span></p></div></div>
+<div class="side-intro"><h3>আপনার একাডেমিক অগ্রগতি, এক জায়গায়</h3><p>বিশ্ববিদ্যালয়ের গ্রেডিং স্কেল নির্বাচন করে কোর্সের ক্রেডিট ও গ্রেড যোগ করুন। ফলাফল সঙ্গে সঙ্গেই আপডেট হবে।</p></div>
+<div class="side-points"><div class="side-point"><span class="ic">⚡</span><span><b>তাৎক্ষণিক হিসাব</b>প্রতিটি পরিবর্তনে GPA ও CGPA আপডেট হয়।</span></div><div class="side-point"><span class="ic">🔐</span><span><b>গোপনীয়তা বজায়</b>হিসাব আপনার ব্রাউজারেই সম্পন্ন হয়।</span></div></div>
+</aside>
+</div>
 <section class="sec" id="how"><h2>কীভাবে কাজ করে</h2><p>তিন ধাপে হিসাব শেষ।</p>
 <div class="grid"><div class="card"><div class="ic">🏛</div><h3>১. বিশ্ববিদ্যালয় বাছুন</h3><p>সরকারি, বেসরকারি বা আন্তর্জাতিক, তালিকা থেকে নিজের বিশ্ববিদ্যালয় খুঁজে নিন।</p></div>
 <div class="card"><div class="ic">📝</div><h3>২. কোর্স ও গ্রেড দিন</h3><p>প্রতিটি কোর্সের ক্রেডিট ও প্রাপ্ত লেটার গ্রেড দিন। আগের CGPA থাকলে সেটাও দিতে পারেন।</p></div>
-<div class="card"><div class="ic">📊</div><h3>৩. ফলাফল দেখুন</h3><p>সেমিস্টার GPA ও মোট CGPA সঙ্গে সঙ্গে নিচের বারে দেখা যাবে।</p></div>
+<div class="card"><div class="ic">📊</div><h3>৩. ফলাফল দেখুন</h3><p>সেমিস্টার GPA ও মোট CGPA সঙ্গে সঙ্গে Result Summary-তে দেখা যাবে।</p></div>
 <div class="card"><div class="ic">🔒</div><h3>তথ্য থাকে আপনার কাছে</h3><p>আপনার দেওয়া কোনো তথ্য সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না।</p></div></div></section>
 <section class="sec faq" id="faq"><h2>প্রশ্নোত্তর</h2><p>সাধারণ জিজ্ঞাসা।</p>
 <details><summary>গ্রেডিং স্কেল কোথা থেকে নেওয়া?</summary><p>বিশ্ববিদ্যালয়ের নিজস্ব সাইট ও নির্ভরযোগ্য সূত্র থেকে। যেগুলোর অফিসিয়াল নীতি মেলানো গেছে সেগুলোতে "যাচাইকৃত" লেবেল আছে, বাকিগুলোতে UGC স্কেল ধরা হয়েছে।</p></details>
@@ -144,7 +175,6 @@ button:active,.cta:active,.add:active{transform:scale(.975)}
 <details><summary>ফোনে অ্যাপের মতো ব্যবহার করা যায়?</summary><p>হ্যাঁ। আইফোনে Safari-তে Share থেকে "Add to Home Screen", অ্যান্ড্রয়েডে Chrome মেনু থেকে "Install app" দিন।</p></details></section>
 <footer><p>© UniCGPA Bangladesh · ফ্রি ও বিজ্ঞাপনমুক্ত</p><p>এই সাইটের সব বিশ্ববিদ্যালয়ের নাম তাদের নিজ নিজ মালিকের। UniCGPA কোনো বিশ্ববিদ্যালয়ের সাথে যুক্ত নয়।</p></footer>
 </main>
-<div class="bar"><div><p>সেমিস্টার GPA<b id="gpa">0.00</b><span id="scr">ক্রেডিট 0</span></p><p class="c"><span class="ring" id="ring"></span><span>মোট CGPA<b id="cgpa">0.00</b><span id="cls" class="cls">—</span></span></p></div></div>
 <script>
 const G=(s)=>s.split(",").map(x=>{const[a,b]=x.split(":");return[a,+b]});
 const S={
