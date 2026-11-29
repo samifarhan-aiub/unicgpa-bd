@@ -132,6 +132,24 @@ label{font-size:.82rem}input,select{padding:14px 16px;border-radius:11px}.two{ga
 @media(max-width:620px){.hero{margin:0;border-radius:0 0 24px 24px;padding:20px 20px 38px;min-height:0}.nav{display:none}h1{font-size:2rem;margin:30px 0 10px}.sub{font-size:.95rem}.chips{gap:7px}.chips span{font-size:.72rem;padding:5px 9px}main{padding:22px 14px 44px}.workspace{gap:14px}.card{padding:18px;margin-top:14px;border-radius:17px}.st{margin-bottom:15px}.two{gap:10px}.row{grid-template-columns:1fr 1fr 38px;gap:8px;padding:10px}.row>input:first-child{grid-column:1/-1}.row input,.row select{padding:11px 10px;font-size:.9rem}.side-column{display:flex;flex-direction:column}.bar{width:100%}.bar>div{display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.bar p{padding:13px 12px;border-radius:14px;font-size:.68rem}.bar b{font-size:1.55rem}.bar .c{padding:13px 12px;gap:8px}.ring{width:42px;height:42px}.ring::after{width:34px;height:34px;font-size:.48rem}.cls{font-size:.68rem}.side-intro{padding:18px}.sec{margin-top:48px}.sec h2{font-size:1.4rem}.grid{grid-template-columns:1fr;gap:10px}.grid .card{padding:18px}.faq{max-width:none}footer{margin-top:48px}}
 @media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
 
+
+/* UNIVERSITY DROPDOWN LAYER FIX */
+.calc-column>.card:first-child {
+    position: relative;
+    z-index: 20;
+}
+.calc-column>.card:not(:first-child) {
+    position: relative;
+    z-index: 1;
+}
+.calc-column>.card:first-child .cb {
+    position: relative;
+    z-index: 21;
+}
+#list {
+    z-index: 9999;
+}
+/* END UNIVERSITY DROPDOWN LAYER FIX */
 </style></head><body>
 <div class="hero">
 <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.2 2.7 3 6 3s6-1.8 6-3v-5"/><path d="M22 9v6"/></svg></div><div class="bn">UniCGPA<small>Bangladesh</small></div><nav class="nav"><a href="#calc">ক্যালকুলেটর</a><a href="#how">কীভাবে</a><a href="#faq">প্রশ্নোত্তর</a></nav></div>
