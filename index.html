@@ -78,6 +78,39 @@ footer{text-align:center;color:var(--mut);font-size:.76rem;margin-top:22px}
 .faq details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:10px}.faq summary{color:var(--tx);font-size:.96rem}.faq p{color:var(--mut);margin:8px 0 0;font-size:.88rem}
 footer{padding:0 0 10px}footer p{max-width:520px;margin:6px auto}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.nav{display:none}}
+
+/* Premium motion layer — keeps the existing UniCGPA palette */
+@keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
+@keyframes glowDrift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes cardReveal{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rowReveal{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 22%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.hero{background-size:160% 160%;animation:glowDrift 16s ease-in-out infinite}
+.hero .brand,.hero h1,.hero .sub,.hero .chips{animation:heroRise .75s both cubic-bezier(.2,.75,.25,1)}
+.hero h1{animation-delay:.08s}.hero .sub{animation-delay:.16s}.hero .chips{animation-delay:.24s}
+.logo{animation:softFloat 5s ease-in-out infinite;transition:transform .3s,box-shadow .3s}
+.logo:hover{transform:translateY(-3px) rotate(-5deg);box-shadow:0 14px 30px -8px rgba(15,181,214,.75)}
+.card{transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .28s,box-shadow .28s}
+.card.is-visible{animation:cardReveal .65s both cubic-bezier(.2,.75,.25,1)}
+.grid .card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--a) 42%,var(--bd));box-shadow:0 18px 36px -24px color-mix(in srgb,var(--a) 45%,transparent)}
+input,select{transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
+input:focus,select:focus{transform:translateY(-1px)}
+button,.cta,.nav a,.add,.x{transition:transform .2s,box-shadow .2s,background-color .2s,color .2s}
+button:active,.cta:active,.add:active{transform:scale(.975)}
+.add:hover{transform:translateY(-2px);box-shadow:0 8px 18px -14px var(--a)}
+.row{transition:border-color .2s,box-shadow .2s,transform .2s}
+.row:focus-within{border-color:color-mix(in srgb,var(--a) 55%,var(--bd));box-shadow:0 8px 22px -18px var(--a)}
+.row.row-enter{animation:rowReveal .35s both cubic-bezier(.2,.75,.25,1)}
+.st i{transition:transform .25s}.card:hover .st i{transform:rotate(-5deg) scale(1.06)}
+.bar{transition:background .25s,box-shadow .25s}
+.ring{transition:background .45s cubic-bezier(.2,.75,.25,1);animation:pulseRing 2.8s ease-out infinite}
+#list div{transition:background .16s,padding-left .16s}
+#list div:hover{padding-left:23px}
+.faq details{transition:border-color .2s,transform .2s,box-shadow .2s}
+.faq details[open]{border-color:color-mix(in srgb,var(--a) 45%,var(--bd));box-shadow:0 12px 26px -22px var(--a)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style></head><body>
 <div class="hero">
 <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.2 2.7 3 6 3s6-1.8 6-3v-5"/><path d="M22 9v6"/></svg></div><div class="bn">UniCGPA<small>Bangladesh</small></div><nav class="nav"><a href="#calc">ক্যালকুলেটর</a><a href="#how">কীভাবে</a><a href="#faq">প্রশ্নোত্তর</a></nav></div>
@@ -141,7 +174,7 @@ $("info").innerHTML=`<b>${s.n}</b><span class="bd ${u[3]?"v":"w"}">${u[3]?"অ�
 $("sw").onchange=e=>{sc=e.target.value;pick2()};document.querySelectorAll(".gr").forEach(fill);calc()}
 function pick2(){document.querySelectorAll(".gr").forEach(fill);const s=S[sc];document.querySelector("#info table").innerHTML="<tr><th>গ্রেড</th><th>পয়েন্ট</th></tr>"+s.g.map(x=>`<tr><td>${x[0]}</td><td>${x[1].toFixed(2)}</td></tr>`).join("");document.querySelector("#info b").textContent=s.n;calc()}
 function fill(sel){const v=sel.value;sel.innerHTML=S[sc].g.map(x=>`<option value="${x[1]}">${x[0]} · ${x[1].toFixed(2)}</option>`).join("");const k=[...sel.options].find(o=>o.value===v);if(k)sel.value=v}
-function addRow(){const d=document.createElement("div");d.className="row";
+function addRow(){const d=document.createElement("div");d.className="row row-enter";
 d.innerHTML='<input placeholder="কোর্সের নাম (ঐচ্ছিক)"><input class="cr" type="number" min="0" step="0.5" placeholder="ক্রেডিট (যেমন 3)"><select class="gr"></select><button class="x">✕</button>';
 d.querySelector("button").onclick=()=>{d.remove();calc()};d.querySelectorAll(".cr,.gr").forEach(e=>e.oninput=calc);$("rows").appendChild(d);fill(d.querySelector(".gr"))}
 $("add").onclick=addRow;["pc","pcr"].forEach(i=>$(i).oninput=calc);
@@ -151,4 +184,23 @@ $("ring").style.setProperty("--p",Math.min(cg/4*100,100)+"%");$("gpa").textConte
 $("cls").textContent=!t?"—":cg>=3?"First Class":cg>=2.25?"Second Class":cg>=2?"Third Class":"Pass-এর নিচে"}
 for(let i=0;i<5;i++)addRow();
 try{if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js")}catch(e){}
+
+// Gentle entrance animations; calculator logic remains unchanged.
+try {
+  const revealItems = document.querySelectorAll('main > .card, .sec, footer');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    revealItems.forEach(item => revealObserver.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add('is-visible'));
+  }
+} catch (_) {}
+
 </script></body></html>
