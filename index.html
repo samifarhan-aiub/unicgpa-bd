@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UniCGPA Bangladesh | বাংলাদেশের সব বিশ্ববিদ্যালয়ের CGPA ক্যালকুলেটর</title>
+<meta name="description" content="বাংলাদেশের সরকারি ও বেসরকারি বিশ্ববিদ্যালয়ের গ্রেডিং স্কেল অনুযায়ী ফ্রি CGPA ও GPA ক্যালকুলেটর।">
+<meta name="theme-color" content="#1b1f6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6fc;--card:#fff;--tx:#0d1330;--mut:#667191;--bd:#e3e8f5;--a:#5046e5;--b:#0fb5d6;--ok:#0f9d63;--warn:#b86e00;--in:#f2f4fb;--sh:0 1px 2px rgba(15,25,80,.05),0 20px 40px -24px rgba(15,25,80,.3);--disp:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif}
+html{scroll-behavior:smooth}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#070a16;--card:#101730;--tx:#eef1fe;--mut:#97a3c9;--bd:#222b4d;--a:#7f86ff;--b:#3bd2ef;--ok:#3fdc9c;--warn:#f0b04a;--in:#0a0f21;--sh:0 24px 40px -24px rgba(0,0,0,.8)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#070a16;--card:#101730;--tx:#eef1fe;--mut:#97a3c9;--bd:#222b4d;--a:#7f86ff;--b:#3bd2ef;--ok:#3fdc9c;--warn:#f0b04a;--in:#0a0f21;--sh:0 24px 40px -24px rgba(0,0,0,.8)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:0 16px 150px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:22px 22px 78px;background:radial-gradient(420px 260px at 85% 0,rgba(15,181,214,.55),transparent 70%),radial-gradient(380px 260px at 0 100%,rgba(124,92,255,.6),transparent 70%),linear-gradient(160deg,#0a1030,#1b1f6b 70%,#243a9e);border-radius:0 0 36px 36px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.hero>*{position:relative;max-width:608px;margin-left:auto;margin-right:auto}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#7f86ff,#0fb5d6);box-shadow:0 10px 24px -8px rgba(15,181,214,.8),inset 0 1px 0 rgba(255,255,255,.4)}
+.bn{font-family:var(--disp);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;line-height:1.1}
+.bn small{display:block;font-weight:600;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-top:2px}
+h1{font-size:2.1rem;line-height:1.18;margin:30px 0 10px;font-weight:700;letter-spacing:-.4px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#9fa6ff,#4fe0f5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;opacity:.82;max-width:430px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:.76rem;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:20px;margin-top:16px;box-shadow:var(--sh)}
+main>.card:first-child{margin-top:-46px;z-index:5}
+.st{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.st i{flex:none;width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font:800 .88rem var(--disp);display:grid;place-items:center;box-shadow:0 8px 16px -8px var(--a)}
+.st b{font-size:1.04rem;display:block;line-height:1.2}.st small{color:var(--mut);font-size:.76rem}
+label{display:block;font-size:.76rem;color:var(--mut);margin:0 0 6px;font-weight:600;letter-spacing:.02em}
+input,select{width:100%;padding:13px 15px;border:1.5px solid var(--bd);border-radius:14px;background:var(--in);color:var(--tx);font:inherit;outline:0;transition:.15s}
+input:focus,select:focus{border-color:var(--a);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 16%,transparent)}
+#q{padding-left:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23858fb0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center}
+.cb{position:relative}
+#list{position:absolute;left:0;right:0;top:100%;margin-top:8px;max-height:300px;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:18px;z-index:50;display:none;box-shadow:0 30px 60px -16px rgba(0,0,0,.45)}
+#list div{padding:12px 18px;cursor:pointer;font-size:.93rem;border-bottom:1px solid var(--bd)}
+#list div:hover{background:var(--in);color:var(--a)}
+#list h6{margin:0;padding:9px 18px;font-size:.66rem;color:var(--mut);text-transform:uppercase;letter-spacing:.14em;position:sticky;top:0;background:var(--in)}
+.info{margin-top:14px;padding:16px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 11%,transparent),color-mix(in srgb,var(--b) 11%,transparent));border:1px solid var(--bd);font-size:.9rem;display:none}
+.bd{display:inline-block;font-size:.68rem;padding:3px 10px;border-radius:99px;margin-left:8px;font-weight:700}
+.v{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.w{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--a);font-size:.85rem;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:8px}td,th{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr 40px;gap:10px;margin-bottom:12px;padding:12px;border:1px solid var(--bd);border-radius:18px;background:var(--in)}
+.row>input:first-child{grid-column:1/-1;background:var(--card)}
+.row .cr,.row .gr{background:var(--card)}
+button{font:inherit;cursor:pointer;border:0}
+.add{width:100%;padding:14px;border-radius:16px;background:transparent;border:1.5px dashed var(--a);color:var(--a);font-weight:700}
+.add:hover{background:color-mix(in srgb,var(--a) 8%,transparent)}
+.x{background:transparent;color:var(--mut);font-size:1.05rem;border-radius:12px}
+.x:hover{color:#e5484d;background:color-mix(in srgb,#e5484d 10%,transparent)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid var(--bd);z-index:40}
+.bar>div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.bar p{margin:0;padding:10px 14px;border-radius:18px;background:var(--in);font-size:.72rem;color:var(--mut);display:flex;flex-direction:column;justify-content:center}
+.bar b{font:800 1.7rem/1.1 var(--disp);color:var(--tx)}
+.bar .c{flex-direction:row;align-items:center;gap:12px;background:linear-gradient(135deg,#3a35c9,#0f9fc4);color:#ffffffcc}
+.bar .c b{color:#fff}
+.ring{flex:none;width:52px;height:52px;border-radius:50%;background:conic-gradient(#fff var(--p,0%),rgba(255,255,255,.22) 0);display:grid;place-items:center;--p:0%}
+.ring::after{content:"CGPA";font:700 .55rem var(--disp);letter-spacing:.06em;width:42px;height:42px;border-radius:50%;background:#262fa8;display:grid;place-items:center;color:#fff}
+.cls{font-size:.78rem;color:#bff5db;font-weight:600}
+.note{font-size:.78rem;color:var(--mut);margin:14px 0 0}
+footer{text-align:center;color:var(--mut);font-size:.76rem;margin-top:22px}
+@media(max-width:480px){h1{font-size:1.7rem}}
+.cta{display:inline-block;margin-top:20px;padding:13px 24px;border-radius:99px;background:#fff;color:#1b1f6b;font-weight:700;text-decoration:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.nav{display:flex;gap:16px;margin-left:auto;font-size:.85rem}.nav a{color:#fff;opacity:.8;text-decoration:none}.nav a:hover{opacity:1}
+.sec{margin-top:34px}.sec h2{font:800 1.35rem var(--disp);margin:0 0 4px}.sec>p{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0;padding:16px}.grid h3{margin:6px 0 4px;font-size:1rem}.grid p{margin:0;color:var(--mut);font-size:.86rem}
+.ic{font-size:1.5rem}
+.faq details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:10px}.faq summary{color:var(--tx);font-size:.96rem}.faq p{color:var(--mut);margin:8px 0 0;font-size:.88rem}
+footer{padding:0 0 10px}footer p{max-width:520px;margin:6px auto}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.nav{display:none}}
+</style></head><body>
+<div class="hero">
+<div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.2 2.7 3 6 3s6-1.8 6-3v-5"/><path d="M22 9v6"/></svg></div><div class="bn">UniCGPA<small>Bangladesh</small></div><nav class="nav"><a href="#calc">ক্যালকুলেটর</a><a href="#how">কীভাবে</a><a href="#faq">প্রশ্নোত্তর</a></nav></div>
+<h1>আপনার <em>CGPA</em>,<br>এক নিমিষে হিসাব করুন।</h1>
+<p class="sub">নিজের বিশ্ববিদ্যালয়ের গ্রেডিং স্কেল দিয়ে সেমিস্টার GPA ও মোট CGPA বের করুন।</p>
+<a class="cta" href="#calc">হিসাব শুরু করুন →</a>
+<div class="chips"><span>🏛 ১৮০টি বিশ্ববিদ্যালয়</span><span>✓ অফিসিয়াল গ্রেডিং স্কেল</span><span>⚡ তাৎক্ষণিক ফলাফল</span></div>
+</div>
+<main>
+<div class="card" id="calc"><div class="st"><i>1</i><div><b>বিশ্ববিদ্যালয় নির্বাচন</b><small>নাম লিখে খুঁজুন বা তালিকা থেকে বাছুন</small></div></div>
+<div class="cb"><input id="q" placeholder="যেমন: North South, BUET, Dhaka…" autocomplete="off"><div id="list"></div></div>
+<div class="info" id="info"></div></div>
+
+<div class="card"><div class="st"><i>2</i><div><b>আগের ফলাফল</b><small>ঐচ্ছিক, মোট CGPA-র জন্য</small></div></div>
+<div class="two"><div><label for="pc">আগের CGPA</label><input id="pc" type="number" step="0.01" min="0" max="4" placeholder="3.45"></div>
+<div><label for="pcr">আগের মোট ক্রেডিট</label><input id="pcr" type="number" step="0.5" min="0" placeholder="60"></div></div></div>
+
+<div class="card"><div class="st"><i>3</i><div><b>এই সেমিস্টারের কোর্স</b><small>ক্রেডিট ও প্রাপ্ত গ্রেড দিন</small></div></div>
+<div id="rows"></div><button class="add" id="add">+ কোর্স যোগ করুন</button>
+<p class="note">স্কেল বিশ্ববিদ্যালয়ের প্রকাশিত নীতি অনুযায়ী। চূড়ান্ত সিদ্ধান্তের আগে অফিসিয়াল পলিসি মিলিয়ে নিন।</p></div>
+<section class="sec" id="how"><h2>কীভাবে কাজ করে</h2><p>তিন ধাপে হিসাব শেষ।</p>
+<div class="grid"><div class="card"><div class="ic">🏛</div><h3>১. বিশ্ববিদ্যালয় বাছুন</h3><p>সরকারি, বেসরকারি বা আন্তর্জাতিক, তালিকা থেকে নিজের বিশ্ববিদ্যালয় খুঁজে নিন।</p></div>
+<div class="card"><div class="ic">📝</div><h3>২. কোর্স ও গ্রেড দিন</h3><p>প্রতিটি কোর্সের ক্রেডিট ও প্রাপ্ত লেটার গ্রেড দিন। আগের CGPA থাকলে সেটাও দিতে পারেন।</p></div>
+<div class="card"><div class="ic">📊</div><h3>৩. ফলাফল দেখুন</h3><p>সেমিস্টার GPA ও মোট CGPA সঙ্গে সঙ্গে নিচের বারে দেখা যাবে।</p></div>
+<div class="card"><div class="ic">🔒</div><h3>তথ্য থাকে আপনার কাছে</h3><p>আপনার দেওয়া কোনো তথ্য সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না।</p></div></div></section>
+<section class="sec faq" id="faq"><h2>প্রশ্নোত্তর</h2><p>সাধারণ জিজ্ঞাসা।</p>
+<details><summary>গ্রেডিং স্কেল কোথা থেকে নেওয়া?</summary><p>বিশ্ববিদ্যালয়ের নিজস্ব সাইট ও নির্ভরযোগ্য সূত্র থেকে। যেগুলোর অফিসিয়াল নীতি মেলানো গেছে সেগুলোতে "যাচাইকৃত" লেবেল আছে, বাকিগুলোতে UGC স্কেল ধরা হয়েছে।</p></details>
+<details><summary>আমার বিশ্ববিদ্যালয়ের স্কেল ভুল মনে হলে?</summary><p>বিশ্ববিদ্যালয় বাছার পর "স্কেল বদলান" থেকে অন্য স্কেল বেছে নিন, আর অফিসিয়াল পলিসির সাথে মিলিয়ে নিন।</p></details>
+<details><summary>এটা কি অফিসিয়াল রেজাল্ট?</summary><p>না। এটা হিসাবের সহায়ক টুল। আপনার বিশ্ববিদ্যালয়ের প্রকাশিত ফলাফলই চূড়ান্ত।</p></details>
+<details><summary>রিটেক বা ইমপ্রুভমেন্টের হিসাব হয়?</summary><p>এখনো আলাদা সুবিধা নেই। আপাতত নতুন গ্রেডটাই কোর্সের সারিতে দিন।</p></details>
+<details><summary>ফোনে অ্যাপের মতো ব্যবহার করা যায়?</summary><p>হ্যাঁ। আইফোনে Safari-তে Share থেকে "Add to Home Screen", অ্যান্ড্রয়েডে Chrome মেনু থেকে "Install app" দিন।</p></details></section>
+<footer><p>© UniCGPA Bangladesh · ফ্রি ও বিজ্ঞাপনমুক্ত</p><p>এই সাইটের সব বিশ্ববিদ্যালয়ের নাম তাদের নিজ নিজ মালিকের। UniCGPA কোনো বিশ্ববিদ্যালয়ের সাথে যুক্ত নয়।</p></footer>
+</main>
+<div class="bar"><div><p>সেমিস্টার GPA<b id="gpa">0.00</b><span id="scr">ক্রেডিট 0</span></p><p class="c"><span class="ring" id="ring"></span><span>মোট CGPA<b id="cgpa">0.00</b><span id="cls" class="cls">—</span></span></p></div></div>
+<script>
+const G=(s)=>s.split(",").map(x=>{const[a,b]=x.split(":");return[a,+b]});
+const S={
+u:{n:"UGC ইউনিফর্ম স্কেল",g:G("A+:4,A:3.75,A-:3.5,B+:3.25,B:3,B-:2.75,C+:2.5,C:2.25,D:2,F:0")},
+n:{n:"৪.০ স্কেল (A = 93%+, A- = 3.7)",g:G("A:4,A-:3.7,B+:3.3,B:3,B-:2.7,C+:2.3,C:2,C-:1.7,D+:1.3,D:1,F:0")},
+t:{n:"UIU স্কেল (A- = 3.67, B+ = 3.33)",g:G("A:4,A-:3.67,B+:3.33,B:3,B-:2.67,C+:2.33,C:2,C-:1.67,D+:1.33,D:1,F:0")},
+b:{n:"BRAC স্কেল (A+ = A = 4.0)",g:G("A+:4,A:4,A-:3.7,B+:3.3,B:3,B-:2.7,C+:2.3,C:2,C-:1.7,D+:1.3,D:1,D-:0.7,F:0")},
+io:{n:"IUBAT স্কেল (A = 4.0, A- নেই)",g:G("A:4,B+:3.3,B:3,B-:2.7,C+:2.3,C:2,C-:1.7,D+:1.3,D:1,F:0")},
+gn:{n:"গণ বিশ্ববিদ্যালয় (পুরনো সূত্রের স্কেল)",g:G("A+:4,A:3.75,A-:3.5,B+:3.25,B:3,B-:2.75,C:2.5,D:2,F:0")},
+a2:{n:"AIUB পুরনো স্কেল (Fall 2016 পর্যন্ত ভর্তি)",g:G("A+:4,A:3.75,A-:3.5,B+:3.25,B:3,B-:2.75,C+:2.5,C:2.25,C-:2,D+:1.75,D:1.5,D-:1,F:0")},
+a:{n:"AIUB স্কেল (Spring 2016-17 থেকে ভর্তি)",g:G("A+:4,A:3.75,B+:3.5,B:3.25,C+:3,C:2.75,D+:2.5,D:2.25,F:0")}};
+const pub="University of Dhaka|University of Rajshahi|Bangladesh Agricultural University|BUET|University of Chittagong|Jahangirnagar University|Islamic University, Kushtia|SUST|Khulna University|National University|Bangladesh Open University|Bangladesh Medical University|Gazipur Agricultural University|HSTU|MBSTU|PSTU|Sher-e-Bangla Agricultural University|CUET|RUET|KUET|DUET|NSTU|Jagannath University|Comilla University|JKKNIU|CVASU|Sylhet Agricultural University|JUST|PUST|Begum Rokeya University|BUP|Gopalganj Science & Technology University|BUTEX|University of Barishal|RmSTU|Bangladesh Maritime University|Islamic Arabic University|Chittagong Medical University|Rajshahi Medical University|Rabindra University|University of Frontier Technology|Netrokona University|Khulna Agricultural University|Jamalpur Science & Technology University|Sylhet Medical University|AAUB|Chandpur Science & Technology University|Kishoreganj University|Hobiganj Agricultural University|Khulna Medical University|Kurigram Agricultural University|Sunamganj Science & Technology University|Pirojpur Science & Technology University|Naogaon University|Meherpur University|University of Bogura|Dhaka Central University|Thakurgaon University|Lakshmipur Science & Technology University|Narayanganj Science & Technology University";
+const prv="North South University (NSU)|USTC|Independent University Bangladesh (IUB)|Central Women's University|IUBAT|IIUC|AUST|AIUB|East West University (EWU)|University of Asia Pacific (UAP)|Gono Bishwabidyalay|The People's University of Bangladesh|Asian University of Bangladesh|Dhaka International University|Manarat International University|BRAC University|Bangladesh University|Leading University|BGC Trust University|Sylhet International University|UODA|Premier University|Southeast University|Daffodil International University|Stamford University|State University of Bangladesh|City University|Prime University|Northern University Bangladesh|Southern University Bangladesh|Green University of Bangladesh|Pundra University|World University of Bangladesh|Shanto-Mariam University|The Millennium University|Eastern University|Metropolitan University|Uttara University|United International University (UIU)|University of South Asia|Victoria University of Bangladesh|BUBT|Presidency University|UITS|Primeasia University|Royal University of Dhaka|ULAB|ADUST|Bangladesh Islami University|ASA University Bangladesh|East Delta University|European University of Bangladesh|Varendra University|Hamdard University|BUFT|North East University Bangladesh|First Capital University|Ishakha International University|Z.H. Sikder University|Exim Bank Agricultural University|North Western University|Khwaja Yunus Ali University|Sonargaon University|Feni University|Britannia University|Port City International University|BUHS|Chittagong Independent University (CIU)|Notre Dame University Bangladesh|Times University|North Bengal International University|Fareast International University|RSTU Natore|Sheikh Fazilatunnesa Mujib University|Cox's Bazar International University|R.P. Shaha University|German University Bangladesh|Global University Bangladesh|CCN University|BAUST Saidpur|BAUET|BAIUST|International University of Scholars|Canadian University of Bangladesh|N.P.I University|Northern University of Business & Technology|Rabindra Maitree University|UCTC|CUST|Tagore University of Creative Arts|University of Global Village|Rupayan A.K.M. Shamsuzzoha University|Anwer Khan Modern University|ZNRF University|Ahsania Mission University|Khulna Khan Bahadur Ahsanullah University|Bandarban University|Shah Makhdum Management University|Trust University Barishal|International Standard University|University of Brahmanbaria|University of Skill Enrichment and Technology|Microland University|R.T.M Al-Kabir Technical University|Dr. Momtaz Begum University|CBUFT|BAUST Khulna|Teesta University|International Islami University|Lalon University|Justice Abu Zafar Siddiquie University|Grameen University|IBAIS University|The University of Comilla|Queens University|America Bangladesh University|Eco University (EUST)";
+const VER=/^(IUBAT|East Delta|World University|Notre Dame|Bangladesh University$|University of South Asia|Stamford|UODA|AUST|AIUB|Daffodil|Prime University|Varendra|UITS|BUBT|ULAB|BRAC|Chittagong Independent|University of Asia|East West|North South|Independent University|United International)/;const NV=/Medical|Maritime|Aviation|AAUB|Frontier|Open University|National University/;
+const U=[];
+pub.split("|").forEach(n=>U.push([n,"সরকারি","u",NV.test(n)?0:1]));
+prv.split("|").forEach(n=>{let s="u";if(/\(NSU\)|\(IUB\)|^ULAB/.test(n))s="n";else if(/\(UIU\)/.test(n))s="t";else if(/^BRAC/.test(n))s="b";else if(/^East Delta/.test(n))s="n";else if(/^IUBAT/.test(n))s="io";else if(/^AIUB/.test(n))s="a";U.push([n,"বেসরকারি",s,VER.test(n)?1:0])});
+[["IUT (Islamic University of Technology)"],["Asian University for Women"],["South Asian University"]].forEach(x=>U.push([x[0],"আন্তর্জাতিক","u",0]));
+const $=id=>document.getElementById(id);let sc="u";
+function show(f){const l=$("list");let h="",c="";U.forEach((u,i)=>{if(f&&!u[0].toLowerCase().includes(f.toLowerCase()))return;if(u[1]!==c){c=u[1];h+=`<h6>${c}</h6>`}h+=`<div data-i="${i}">${u[0]}</div>`});l.innerHTML=h||"<div>পাওয়া যায়নি</div>";l.style.display="block"}
+$("q").onfocus=()=>show("");$("q").oninput=e=>show(e.target.value);
+$("list").onclick=e=>{const i=e.target.dataset.i;if(i==null)return;pick(+i)};
+document.onclick=e=>{if(!e.target.closest(".cb"))$("list").style.display="none"};
+function pick(i){const u=U[i];$("q").value=u[0];$("list").style.display="none";sc=u[2];
+const s=S[sc];$("info").style.display="block";
+$("info").innerHTML=`<b>${s.n}</b><span class="bd ${u[3]?"v":"w"}">${u[3]?"অফিসিয়াল সাইটে যাচাইকৃত":"সরাসরি যাচাই হয়নি, UGC ধরা"}</span><div style="margin-top:10px"><label for="sw">স্কেল বদলান (দরকার হলে)</label><select id="sw">${Object.keys(S).map(k=>`<option value="${k}"${k===sc?" selected":""}>${S[k].n}</option>`).join("")}</select></div><details><summary>গ্রেড টেবিল দেখুন</summary><table><tr><th>গ্রেড</th><th>পয়েন্ট</th></tr>${s.g.map(x=>`<tr><td>${x[0]}</td><td>${x[1].toFixed(2)}</td></tr>`).join("")}</table></details>`;
+$("sw").onchange=e=>{sc=e.target.value;pick2()};document.querySelectorAll(".gr").forEach(fill);calc()}
+function pick2(){document.querySelectorAll(".gr").forEach(fill);const s=S[sc];document.querySelector("#info table").innerHTML="<tr><th>গ্রেড</th><th>পয়েন্ট</th></tr>"+s.g.map(x=>`<tr><td>${x[0]}</td><td>${x[1].toFixed(2)}</td></tr>`).join("");document.querySelector("#info b").textContent=s.n;calc()}
+function fill(sel){const v=sel.value;sel.innerHTML=S[sc].g.map(x=>`<option value="${x[1]}">${x[0]} · ${x[1].toFixed(2)}</option>`).join("");const k=[...sel.options].find(o=>o.value===v);if(k)sel.value=v}
+function addRow(){const d=document.createElement("div");d.className="row";
+d.innerHTML='<input placeholder="কোর্সের নাম (ঐচ্ছিক)"><input class="cr" type="number" min="0" step="0.5" placeholder="ক্রেডিট (যেমন 3)"><select class="gr"></select><button class="x">✕</button>';
+d.querySelector("button").onclick=()=>{d.remove();calc()};d.querySelectorAll(".cr,.gr").forEach(e=>e.oninput=calc);$("rows").appendChild(d);fill(d.querySelector(".gr"))}
+$("add").onclick=addRow;["pc","pcr"].forEach(i=>$(i).oninput=calc);
+function calc(){let c=0,p=0;document.querySelectorAll("#rows .row").forEach(r=>{const cr=parseFloat(r.querySelector(".cr").value)||0,g=parseFloat(r.querySelector(".gr").value)||0;c+=cr;p+=cr*g});
+const pc=parseFloat($("pc").value)||0,pr=parseFloat($("pcr").value)||0,t=c+pr,cg=t?(p+pc*pr)/t:0;
+$("ring").style.setProperty("--p",Math.min(cg/4*100,100)+"%");$("gpa").textContent=(c?p/c:0).toFixed(2);$("cgpa").textContent=cg.toFixed(2);$("scr").textContent="ক্রেডিট "+c;
+$("cls").textContent=!t?"—":cg>=3?"First Class":cg>=2.25?"Second Class":cg>=2?"Third Class":"Pass-এর নিচে"}
+for(let i=0;i<5;i++)addRow();
+try{if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js")}catch(e){}
+</script></body></html>
