@@ -212,7 +212,99 @@ pub.split("|").forEach(n=>U.push([n,"সরকারি","u",NV.test(n)?0:1]));
 prv.split("|").forEach(n=>{let s="u";if(/\(NSU\)|\(IUB\)|^ULAB/.test(n))s="n";else if(/\(UIU\)/.test(n))s="t";else if(/^BRAC/.test(n))s="b";else if(/^East Delta/.test(n))s="n";else if(/^IUBAT/.test(n))s="io";else if(/^AIUB/.test(n))s="a";U.push([n,"বেসরকারি",s,VER.test(n)?1:0])});
 [["IUT (Islamic University of Technology)"],["Asian University for Women"],["South Asian University"]].forEach(x=>U.push([x[0],"আন্তর্জাতিক","u",0]));
 const $=id=>document.getElementById(id);let sc="u";
-function show(f){const l=$("list");let h="",c="";U.forEach((u,i)=>{if(f&&!u[0].toLowerCase().includes(f.toLowerCase()))return;if(u[1]!==c){c=u[1];h+=`<h6>${c}</h6>`}h+=`<div data-i="${i}">${u[0]}</div>`});l.innerHTML=h||"<div>পাওয়া যায়নি</div>";l.style.display="block"}
+// UNIVERSITY FULL NAME SEARCH V2
+const UNI_LABELS = {
+"BUET":"Bangladesh University of Engineering and Technology (BUET)",
+"SUST":"Shahjalal University of Science and Technology (SUST)",
+"HSTU":"Hajee Mohammad Danesh Science and Technology University (HSTU)",
+"MBSTU":"Mawlana Bhashani Science and Technology University (MBSTU)",
+"PSTU":"Patuakhali Science and Technology University (PSTU)",
+"CUET":"Chittagong University of Engineering and Technology (CUET)",
+"RUET":"Rajshahi University of Engineering and Technology (RUET)",
+"KUET":"Khulna University of Engineering and Technology (KUET)",
+"DUET":"Dhaka University of Engineering and Technology (DUET)",
+"NSTU":"Noakhali Science and Technology University (NSTU)",
+"JKKNIU":"Jatiya Kabi Kazi Nazrul Islam University (JKKNIU)",
+"CVASU":"Chattogram Veterinary and Animal Sciences University (CVASU)",
+"JUST":"Jashore University of Science and Technology (JUST)",
+"PUST":"Pabna University of Science and Technology (PUST)",
+"BUP":"Bangladesh University of Professionals (BUP)",
+"BUTEX":"Bangladesh University of Textiles (BUTEX)",
+"AAUB":"Aviation and Aerospace University Bangladesh (AAUB)",
+"NSU":"North South University (NSU)",
+"USTC":"University of Science and Technology Chittagong (USTC)",
+"IUB":"Independent University, Bangladesh (IUB)",
+"IUBAT":"International University of Business Agriculture and Technology (IUBAT)",
+"IIUC":"International Islamic University Chittagong (IIUC)",
+"AUST":"Ahsanullah University of Science and Technology (AUST)",
+"AIUB":"American International University-Bangladesh (AIUB)",
+"EWU":"East West University (EWU)",
+"UAP":"University of Asia Pacific (UAP)",
+"BRAC":"BRAC University",
+"UODA":"University of Development Alternative (UODA)",
+"UIU":"United International University (UIU)",
+"BUBT":"Bangladesh University of Business and Technology (BUBT)",
+"UITS":"University of Information Technology and Sciences (UITS)",
+"ULAB":"University of Liberal Arts Bangladesh (ULAB)",
+"ADUST":"Atish Dipankar University of Science and Technology (ADUST)",
+"BUFT":"BGMEA University of Fashion and Technology (BUFT)",
+"BUHS":"Bangladesh University of Health Sciences (BUHS)",
+"BAUST":"Bangladesh Army University of Science and Technology (BAUST)",
+"BAUET":"Bangladesh Army University of Engineering and Technology (BAUET)",
+"BAIUST":"Bangladesh Army International University of Science and Technology (BAIUST)",
+"CIU":"Chittagong Independent University (CIU)",
+"RmSTU":"Rangamati Science and Technology University (RmSTU)",
+"JNU":"Jagannath University",
+"DU":"University of Dhaka",
+"RU":"University of Rajshahi",
+"CU":"University of Chittagong",
+"KU":"Khulna University"
+};
+
+function uniNormalize(value) {
+    return String(value || "").toLowerCase()
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
+}
+
+function uniLabel(name) {
+    const key = String(name).trim();
+    return UNI_LABELS[key] || key;
+}
+
+function show(f) {
+    const l = $("list");
+    const query = uniNormalize(f);
+    let html = "";
+    let category = "";
+
+    U.forEach((u, i) => {
+        const original = String(u[0]);
+        const label = uniLabel(original);
+
+        const aliases = Object.keys(UNI_LABELS)
+            .filter(k => UNI_LABELS[k] === label || k === original);
+
+        const searchable = uniNormalize(
+            original + " " + label + " " + aliases.join(" ")
+        );
+
+        if (query && !searchable.includes(query)) return;
+
+        if (u[1] !== category) {
+            category = u[1];
+            html += `<h6>${category}</h6>`;
+        }
+
+        html += `<div data-i="${i}">${label}</div>`;
+    });
+
+    l.innerHTML = html || "<div>পাওয়া যায়নি</div>";
+    l.style.display = "block";
+}
+// END UNIVERSITY FULL NAME SEARCH V2
+
 $("q").onfocus=()=>show("");$("q").oninput=e=>show(e.target.value);
 $("list").onclick=e=>{const i=e.target.dataset.i;if(i==null)return;pick(+i)};
 document.onclick=e=>{if(!e.target.closest(".cb"))$("list").style.display="none"};
