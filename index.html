@@ -549,6 +549,96 @@ button:active,
 
 /* END UNIVERSAL PREMIUM ANIMATION SYSTEM */
 
+
+/* PERSONALIZED CGPA IMPROVEMENT GUIDE */
+.improvement-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid rgba(80,70,229,.24);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(80,70,229,.12), rgba(15,181,214,.07));
+  box-shadow: 0 12px 35px rgba(0,0,0,.12);
+  animation: uxFadeUp .65s ease both;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.improvement-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(15,181,214,.5);
+}
+.improvement-card h3 {
+  margin: 0 0 16px;
+  font-size: 1.08rem;
+}
+.improvement-level {
+  display: inline-flex;
+  padding: 7px 12px;
+  margin-bottom: 13px;
+  border-radius: 30px;
+  background: rgba(80,70,229,.15);
+  color: var(--a);
+  font-size: .82rem;
+  font-weight: 800;
+}
+.improvement-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: rgba(15,181,214,.09);
+}
+.improvement-score span {
+  font-size: .85rem;
+  opacity: .8;
+}
+.improvement-score strong {
+  font-size: 1.55rem;
+  color: var(--b);
+}
+.improvement-score small {
+  font-size: .75rem;
+  opacity: .7;
+}
+.improvement-card p {
+  line-height: 1.7;
+  font-size: .9rem;
+}
+.improvement-target,
+.improvement-semester {
+  padding: 13px 15px;
+  margin-top: 12px;
+  border-radius: 13px;
+  background: rgba(128,128,128,.09);
+}
+.improvement-target p,
+.improvement-semester p {
+  margin: 6px 0 0;
+}
+.improvement-tips {
+  margin-top: 17px;
+}
+.improvement-tips ul {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+.improvement-tips li {
+  padding: 5px 0;
+  font-size: .88rem;
+  line-height: 1.6;
+}
+.improvement-disclaimer {
+  opacity: .65;
+  font-size: .76rem !important;
+  margin-top: 16px;
+}
+@media(max-width:620px) {
+  .improvement-card { padding: 17px; border-radius: 16px; }
+  .improvement-score strong { font-size: 1.35rem; }
+}
+/* END PERSONALIZED CGPA IMPROVEMENT GUIDE */
 </style></head><body>
 <div class="hero">
 <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.2 2.7 3 6 3s6-1.8 6-3v-5"/><path d="M22 9v6"/></svg></div><div class="bn">UniCGPA<small>Bangladesh</small></div><nav class="nav"><a href="#calc">ক্যালকুলেটর</a><a href="#how">কীভাবে</a><a href="#faq">প্রশ্নোত্তর</a></nav></div>
@@ -579,6 +669,12 @@ button:active,
   <h3>🎓 Academic Probation Status</h3>
   <div id="probation-result">
     বিশ্ববিদ্যালয় নির্বাচন করে CGPA হিসাব করুন।
+  </div>
+</div>
+<div class="improvement-card" id="improvement-card">
+  <h3>📈 Personalized CGPA Improvement Guide</h3>
+  <div id="improvement-result">
+    CGPA হিসাব করুন, আপনার জন্য উন্নতির পরামর্শ এখানে দেখানো হবে।
   </div>
 </div>
 <div class="side-intro"><h3>আপনার একাডেমিক অগ্রগতি, এক জায়গায়</h3><p>বিশ্ববিদ্যালয়ের গ্রেডিং স্কেল নির্বাচন করে কোর্সের ক্রেডিট ও গ্রেড যোগ করুন। ফলাফল সঙ্গে সঙ্গেই আপডেট হবে।</p></div>
@@ -954,7 +1050,122 @@ function calcBase(){let c=0,p=0;document.querySelectorAll("#rows .row").forEach(
 const pc=parseFloat($("pc").value)||0,pr=parseFloat($("pcr").value)||0,t=c+pr,cg=t?(p+pc*pr)/t:0;
 $("ring").style.setProperty("--p",Math.min(cg/4*100,100)+"%");$("gpa").textContent=(c?p/c:0).toFixed(2);$("cgpa").textContent=cg.toFixed(2);$("scr").textContent="ক্রেডিট "+c;
 $("cls").textContent=!t?"—":cg>=3?"First Class":cg>=2.25?"Second Class":cg>=2?"Third Class":"Pass-এর নিচে"}
-function calc(){calcBase();renderProbation();}
+function renderImprovement() {
+ const box = $("improvement-result");
+ if (!box) return;
+
+ const cgpa = Number($("cgpa").textContent) || 0;
+ const gpa = Number($("gpa").textContent) || 0;
+
+ const currentCredits = [...document.querySelectorAll("#rows .cr")]
+  .reduce((sum, input) => sum + (parseFloat(input.value) || 0), 0);
+ const previousCredits = parseFloat($("pcr").value) || 0;
+
+ if (currentCredits + previousCredits <= 0) {
+  box.innerHTML = `<p>প্রথমে কোর্সের Credit ও Grade দিয়ে CGPA হিসাব করুন।</p>`;
+  return;
+ }
+
+ let level, target, summary, tips;
+
+ if (cgpa < 2.00) {
+  level = "ভিত্তি মজবুত করার সময়";
+  target = "পরবর্তী সেমিস্টারে 2.50–3.00 GPA লক্ষ্য রাখতে পারেন";
+  summary = "প্রথম লক্ষ্য হবে নিয়মিত পড়াশোনার অভ্যাস তৈরি করা এবং কঠিন বিষয়গুলোতে উন্নতি করা। বিশ্ববিদ্যালয়ের academic rules ও probation policy-ও দেখে নিন।";
+  tips = [
+   "যে কোর্সগুলোতে কম Grade এসেছে, সেগুলো আগে চিহ্নিত করুন।",
+   "প্রতিদিন ছোট ছোট Study Session নির্ধারণ করুন।",
+   "ক্লাসে উপস্থিতি, Quiz ও Assignment নিয়মিত সম্পন্ন করুন।",
+   "কঠিন Topic বুঝতে শিক্ষক বা সহপাঠীর সাহায্য নিন।",
+   "বিশ্ববিদ্যালয়ের নিয়ম অনুযায়ী Retake বা Improvement-এর সুযোগ জানুন।"
+  ];
+ } else if (cgpa < 2.50) {
+  level = "উন্নতির জন্য পরিকল্পিত চেষ্টা প্রয়োজন";
+  target = "পরবর্তী সেমিস্টারে অন্তত 3.00 GPA লক্ষ্য রাখতে পারেন";
+  summary = "বর্তমান ফলকে আরও শক্তিশালী করতে ধারাবাহিকভাবে ভালো Semester GPA অর্জনের দিকে মনোযোগ দিন।";
+  tips = [
+   "কম Grade পাওয়া Course-গুলোর ভুল ও দুর্বল Topic বিশ্লেষণ করুন।",
+   "প্রতি সপ্তাহে প্রতিটি Course-এর জন্য নির্দিষ্ট পড়ার সময় রাখুন।",
+   "Quiz, Assignment ও Midterm-এর প্রস্তুতি আগে থেকে নিন।",
+   "প্রতি সপ্তাহে অন্তত একবার নিজের শেখা বিষয় Revision করুন।",
+   "প্রয়োজনে Academic Advisor-এর সঙ্গে কথা বলুন।"
+  ];
+ } else if (cgpa < 3.00) {
+  level = "ভালো করার সুযোগ রয়েছে";
+  target = "পরবর্তী সেমিস্টারে 3.25 বা তার বেশি GPA লক্ষ্য রাখতে পারেন";
+  summary = "আপনার ফলের ভিত্তি তৈরি হয়েছে। এখন নিয়মিত প্রস্তুতি ও Course-wise উন্নতির মাধ্যমে CGPA বাড়ানোর চেষ্টা করুন।";
+  tips = [
+   "যেসব Course-এ B বা তার নিচে Grade এসেছে সেগুলোতে বেশি মনোযোগ দিন।",
+   "প্রতি ক্লাসের পর সেদিনের Topic Revision করুন।",
+   "Assignment ও Project-এ সময় নিয়ে কাজ করুন।",
+   "পরীক্ষার আগে বিগত বছরের প্রশ্ন ও Practice Problem সমাধান করুন।",
+   "প্রতি সপ্তাহে নিজের অগ্রগতি যাচাই করুন।"
+  ];
+ } else if (cgpa < 3.50) {
+  level = "ভালো একাডেমিক অবস্থান";
+  target = "পরবর্তী সেমিস্টারে 3.50 বা তার বেশি GPA লক্ষ্য রাখতে পারেন";
+  summary = "আপনার ফল ভালো পর্যায়ে রয়েছে। আরও উন্নতির জন্য প্রতিটি Course-এ ধারাবাহিক ভালো Performance বজায় রাখুন।";
+  tips = [
+   "প্রতিটি Course-এর কঠিন Chapter আগে থেকে শেষ করুন।",
+   "Class Participation ও Assignment-এর মান উন্নত করুন।",
+   "সপ্তাহে নির্দিষ্ট সময় Mock Test ও Practice-এর জন্য রাখুন।",
+   "যেসব Course-এ তুলনামূলক কম Grade এসেছে সেগুলোতে বাড়তি সময় দিন।",
+   "পরীক্ষার আগে শুধু মুখস্থ নয়, Concept বুঝে প্রস্তুতি নিন।"
+  ];
+ } else if (cgpa < 3.75) {
+  level = "খুব ভালো একাডেমিক ফল";
+  target = "3.50+ GPA ধরে রাখার চেষ্টা করুন";
+  summary = "আপনার একাডেমিক অগ্রগতি প্রশংসনীয়। এখন ভালো ফল ধরে রাখা এবং দুর্বল জায়গাগুলো ঠিক করাই মূল লক্ষ্য।";
+  tips = [
+   "প্রতিটি Course-এ নিয়মিত প্রস্তুতি বজায় রাখুন।",
+   "Assignment ও Project-এ আরও গভীরভাবে কাজ করুন।",
+   "কঠিন Topic পরীক্ষার আগেই পরিষ্কার করে নিন।",
+   "পর্যাপ্ত Revision ও Practice Test দিন।",
+   "অতিরিক্ত চাপ না নিয়ে পড়াশোনা ও বিশ্রামের ভারসাম্য রাখুন।"
+  ];
+ } else {
+  level = "চমৎকার একাডেমিক ফল";
+  target = "3.75+ GPA ধরে রাখা এবং নিজের শেখার মান উন্নত করা";
+  summary = "আপনার CGPA খুব ভালো পর্যায়ে রয়েছে। এই ফল ধরে রাখার পাশাপাশি বিষয়ভিত্তিক দক্ষতা ও বাস্তব জ্ঞান বাড়ান।";
+  tips = [
+   "প্রতিটি Course-এর Concept আরও গভীরভাবে বুঝুন।",
+   "Project, Research ও Practical Skill উন্নত করুন।",
+   "নিয়মিত Revision করে শেখা বিষয়গুলো ধরে রাখুন।",
+   "Assignment ও পরীক্ষার প্রস্তুতি শেষ মুহূর্তে জমিয়ে রাখবেন না।",
+   "পড়াশোনার পাশাপাশি প্রয়োজনীয় Communication ও Problem-solving Skill চর্চা করুন।"
+  ];
+ }
+
+ const semesterNote = gpa < cgpa
+  ? "এই সেমিস্টারের GPA আপনার বর্তমান CGPA-এর চেয়ে কম। পরবর্তী সেমিস্টারে Course-wise প্রস্তুতি আরও ভালোভাবে পরিকল্পনা করুন।"
+  : gpa > cgpa
+   ? "এই সেমিস্টারের GPA আপনার বর্তমান CGPA-এর চেয়ে বেশি। এই উন্নতির ধারাবাহিকতা বজায় রাখুন।"
+   : "এই সেমিস্টারের GPA ও বর্তমান CGPA সমান। ধারাবাহিকতা বজায় রাখুন।";
+
+ box.innerHTML = `
+  <span class="improvement-level">${level}</span>
+  <div class="improvement-score">
+   <span>আপনার বর্তমান CGPA</span>
+   <strong>${cgpa.toFixed(2)}<small> / 4.00</small></strong>
+  </div>
+  <p>${summary}</p>
+  <div class="improvement-target">
+   <b>🎯 পরবর্তী লক্ষ্য</b>
+   <p>${target}</p>
+  </div>
+  <div class="improvement-semester">
+   <b>এই সেমিস্টারের GPA: ${gpa.toFixed(2)}</b>
+   <p>${semesterNote}</p>
+  </div>
+  <div class="improvement-tips">
+   <b>📚 আপনার Study Improvement Plan</b>
+   <ul>${tips.map(tip => `<li>${tip}</li>`).join("")}</ul>
+  </div>
+  <p class="improvement-disclaimer">এই পরামর্শগুলো সাধারণ একাডেমিক গাইডলাইন। নির্দিষ্ট লক্ষ্য ও নিয়মের জন্য নিজের বিশ্ববিদ্যালয়ের Academic Policy অনুসরণ করুন।</p>
+ `;
+}
+
+function calc(){calcBase();renderProbation();renderImprovement();}
 for(let i=0;i<5;i++)addRow();
 calc();
 try{if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js")}catch(e){}
